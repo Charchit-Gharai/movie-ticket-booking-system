@@ -1,0 +1,22 @@
+# Visual Studio & .NET
+.vs/
+*.vsidx
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+
+# Extra
+appsettings.Development.json
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.db
