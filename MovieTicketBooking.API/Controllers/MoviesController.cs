@@ -49,5 +49,26 @@ namespace MovieTicketBooking.API.Controllers
 
             return Ok(ApiResponse<object>.SuccessResponse(new { }, "Movie deleted successfully"));
         }
+
+        [HttpGet("search")]
+        public async Task<ActionResult<ApiResponse<PagedMovieDto>>> Search(
+        [FromQuery] string? search,
+        [FromQuery] string? genre,
+        [FromQuery] string? language,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 12)
+        {
+            var query = new MovieQueryParams
+            {
+                Search = search,
+                Genre = genre,
+                Language = language,
+                Page = page,
+                PageSize = pageSize
+            };
+
+            var result = await _movieService.GetPagedMoviesAsync(query);
+            return Ok(ApiResponse<PagedMovieDto>.SuccessResponse(result));
+        }
     }
 }
